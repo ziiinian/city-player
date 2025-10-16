@@ -1,0 +1,76 @@
+-- 创建测试活动数据
+INSERT INTO events (
+  id,
+  title,
+  description,
+  details,
+  start_time,
+  end_time,
+  location,
+  cover_image,
+  capacity,
+  deposit_cents,
+  enroll_fee_cents,
+  price_note,
+  notes,
+  status,
+  summary,
+  color_scheme
+) VALUES 
+(
+  'test-event-1',
+  '米兰学生聚会',
+  '欢迎所有在米兰的中国学生参加我们的聚会活动',
+  '这是一个专为在米兰学习的中国学生举办的聚会活动。我们将提供美食、游戏和交流机会。',
+  '2024-02-15 19:00:00+01',
+  '2024-02-15 23:00:00+01',
+  '米兰市中心',
+  'https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=milan%20student%20party%20chinese%20gathering&image_size=landscape_16_9',
+  50,
+  1000,
+  500,
+  '包含晚餐和饮料',
+  '请准时参加，带上学生证',
+  'ACTIVE',
+  '米兰中国学生聚会 - 交流、美食、游戏',
+  'lemon-sky'
+),
+(
+  'test-event-2',
+  '意大利文化体验',
+  '深度体验意大利本土文化，参观博物馆和历史景点',
+  '我们将带领大家参观米兰最著名的博物馆和历史景点，了解意大利的文化和历史。',
+  '2024-02-20 10:00:00+01',
+  '2024-02-20 18:00:00+01',
+  '米兰大教堂广场',
+  'https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=milan%20cathedral%20cultural%20tour%20italy&image_size=landscape_16_9',
+  30,
+  2000,
+  1500,
+  '包含门票和导游费',
+  '穿舒适的鞋子，带上相机',
+  'ACTIVE',
+  '意大利文化深度体验之旅',
+  'ocean-blue'
+),
+(
+  'test-event-3',
+  '学习交流会',
+  '学术交流和学习经验分享',
+  '邀请各专业的优秀学生分享学习经验，讨论学术问题，互相帮助提高。',
+  '2024-02-25 14:00:00+01',
+  '2024-02-25 17:00:00+01',
+  '博科尼大学',
+  'https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=university%20study%20group%20academic%20discussion&image_size=landscape_16_9',
+  25,
+  0,
+  0,
+  '免费活动',
+  '带上笔记本和学习资料',
+  'ACTIVE',
+  '学术交流与经验分享会',
+  'forest-green'
+);
+
+-- 检查插入的数据
+SELECT id, title, location, status FROM events WHERE status = 'ACTIVE';
